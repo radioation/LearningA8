@@ -12,7 +12,7 @@ typedef struct {
   int16_t x;  // will be F8.8
   int16_t y;
   //float h; //
-} Point2
+} Point2;
 
 //typedef struct {
 //  uint16_t x; // will be f8.8
@@ -22,8 +22,8 @@ typedef struct {
 //} Vec4;
 
 typedef struct {
-  unit8_t v0;
-  unit8_t v1;
+  uint8_t v0;
+  uint8_t v1;
 } Edge;   
 
 

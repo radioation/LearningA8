@@ -63,6 +63,8 @@ int main(void)
 
   Model cube = { verticies, edges, 8, 12};
 
+  Instance cube0;
+  Instance cube1;
 
   fs_load_code();
   init_dlist();
@@ -80,10 +82,21 @@ int main(void)
   //fs1_line( 10, 10, 149, 10 );
   //fs1_x1 = 10; fs1_y1 = 10, fs1_x2 = 150, fs1_y2 = 10; fs1_plotl();
 
-  // model orientation
-  // identity matrix for CUBE
- 
-  // apply rotation
+  // No wasteful  scaling at runtime. Make model space coords map to world space?
+  cube0.model = &cube;
+  cube0.position.x = FIX8_8( -1.5 );
+  cube0.position.y = FIX8_8(  0.0 );
+  cube0.position.z = FIX8_8(  7.0 );
+  cube0.rotation_y_ind = 0; // degeres, index.
+
+  cube1.model = &cube;
+  cube1.position.x = FIX8_8(  1.25 );
+  cube1.position.y = FIX8_8(  2.5 );
+  cube1.position.z = FIX8_8(  7.5 );
+  cube1.rotation_y_ind = 140; // not degrees but ~1.4 per index
+
+  // model orientation.  rotate cube around Y in model space
+  // translate cube in  
 
 
   // setup camera

@@ -80,6 +80,14 @@ int main(void)
   //fs1_line( 10, 10, 149, 10 );
   //fs1_x1 = 10; fs1_y1 = 10, fs1_x2 = 150, fs1_y2 = 10; fs1_plotl();
 
+  // model orientation
+  // identity matrix for CUBE
+ 
+  // apply rotation
+
+
+  // setup camera
+
 
 
 

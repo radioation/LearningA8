@@ -39,6 +39,17 @@ typedef struct {
   int num_triangles;
 } Model;
 
+/* 
+probably don't ever bother with full matrices.  too expensive
+void mat4x4_make_translation( Vec3 t, uint16_t *mat );
+void mat4x4_make_scaling( uint16_t s, uint16_t *mat );
+void mat4x4_make_x_rotation( uint16_t s, uint16_t *mat );
+void mat4x4_make_y_rotation( uint16_t s, uint16_t *mat );
+void mat4x4_make_z_rotation( uint16_t s, uint16_t *mat );
+void mat4x4_make_identity( uint16_t *mat );
+void mat4x4_make_transpose( uint16_t *in, uint16_t* transpose  );
+*/
+
 //typedef struct{
 //  Model *model;
 //  Vec3 position;

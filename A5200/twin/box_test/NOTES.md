@@ -58,3 +58,11 @@ typedef struct {
 
 ```
 But I suspect this might be asking too much out of a 6502 at 1.79Mhz
+* Using the  generalized rotation + translation (4x4 matrices) from 
+  GBA looks very expensive. 
+  * Reduce to just 2x2 rotation on X/Z around Y
+  * apply translation as a step afterwards.
+
+
+
+

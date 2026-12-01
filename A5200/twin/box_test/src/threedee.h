@@ -14,14 +14,8 @@ typedef int16_t fixed8_8_t;
 #define FIX8_8_TO_INT( val )    ((fixed8_8_t) ((val) * (1 >> FIX8_8_FRAC_BITS)))
 
 
-int16_t fixed8_8_mul( int16_t a, int16_t b ) 
-{
-    return (int16_t)(( (int32_t) a * b) >> FIX8_8_INT_BITS );;
-}
-int16_t fixed8_8_div( int16_t a, int16_t b ) 
-{
-    return (int16_t)(((int32_t)a * FIX8_8_ONE ) / b);
-}
+int16_t fixed8_8_mul( int16_t a, int16_t b ) ;
+int16_t fixed8_8_div( int16_t a, int16_t b );
 
 
 
@@ -71,6 +65,10 @@ void mat4x4_make_z_rotation( uint16_t s, uint16_t *mat );
 void mat4x4_make_identity( uint16_t *mat );
 void mat4x4_make_transpose( uint16_t *in, uint16_t* transpose  );
 */
+
+void fix8_8_rotate_y( uint8_t s_ind,  const Vec3 *a, Vec3 *b );
+
+
 
 //typedef struct{
 //  Model *model;

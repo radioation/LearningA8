@@ -87,19 +87,21 @@ int main(void)
   cube0.position.x = -FRAK_TO_FIX8_8( 3, 2 ); // 3 div 2 = 1.5
   cube0.position.y = INT_TO_FIX8_8(  0 );
   cube0.position.z = INT_TO_FIX8_8(  7 );
-  cube0.rotation_y_ind = 0; // degeres, index.
+  cube0.rotation_y_ind = 32; // 32 * 360/256 -> 45
 
   cube1.model = &cube;
   cube1.position.x = INT_TO_FIX8_8( 1 );
   cube1.position.y = INT_TO_FIX8_8( 2 );
   cube1.position.z = INT_TO_FIX8_8( 7 );
-  cube1.rotation_y_ind = 140; // not degrees but ~1.4 per index
+  cube1.rotation_y_ind = 139; // 139*360/256 -> ~195
 
-  // model orientation.  rotate cube around Y in model space
-  // translate cube in  
+  // model orientation. first rotate cube around Y in model space
+  fix8_8_rotate_y( cube0.rotation_y_ind, &cube0.position, &cube0.position );
+
+  // translate cube position.
 
 
-  // setup camera
+
 
 
 

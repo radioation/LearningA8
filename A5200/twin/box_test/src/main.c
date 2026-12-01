@@ -84,15 +84,15 @@ int main(void)
 
   // No wasteful  scaling at runtime. Make model space coords map to world space?
   cube0.model = &cube;
-  cube0.position.x = FIX8_8( -1.5 );
-  cube0.position.y = FIX8_8(  0.0 );
-  cube0.position.z = FIX8_8(  7.0 );
+  cube0.position.x = -FRAK_TO_FIX8_8( 3, 2 ); // 3 div 2 = 1.5
+  cube0.position.y = INT_TO_FIX8_8(  0 );
+  cube0.position.z = INT_TO_FIX8_8(  7 );
   cube0.rotation_y_ind = 0; // degeres, index.
 
   cube1.model = &cube;
-  cube1.position.x = FIX8_8(  1.25 );
-  cube1.position.y = FIX8_8(  2.5 );
-  cube1.position.z = FIX8_8(  7.5 );
+  cube1.position.x = INT_TO_FIX8_8( 1 );
+  cube1.position.y = INT_TO_FIX8_8( 2 );
+  cube1.position.z = INT_TO_FIX8_8( 7 );
   cube1.rotation_y_ind = 140; // not degrees but ~1.4 per index
 
   // model orientation.  rotate cube around Y in model space

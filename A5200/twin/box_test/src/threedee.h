@@ -2,20 +2,25 @@
 #define _THREE_DEE_H_
 #include <stdint.h>
 
+typedef int16_t fixed8_8_t;
+
 #define FIX8_8_INT_BITS 8
 #define FIX8_8_FRAC_BITS ( 16 - FIX8_8_INT_BITS)
+#define FIX8_8_ONE   256
 
-#define FIX8_8( val )    ((int16_t) ((val) * (1 << FIX8_8_FRAC_BITS)))
-#define FIX8_8_TO_INT( val )    ((int16_t) ((val) * (1 >> FIX8_8_FRAC_BITS)))
+#define INT_TO_FIX8_8( val )    ((fixed8_8_t) ((val) * 256L ))
+#define FRAK_TO_FIX8_8( val, div  )    ((fixed8_8_t)(int32_t)((val) * 256L )/ (div) )
+
+#define FIX8_8_TO_INT( val )    ((fixed8_8_t) ((val) * (1 >> FIX8_8_FRAC_BITS)))
 
 
-int16_t fix8_8_mul( int16_t a, int16_t b ) 
+int16_t fixed8_8_mul( int16_t a, int16_t b ) 
 {
     return (int16_t)(( (int32_t) a * b) >> FIX8_8_INT_BITS );;
 }
-int16_t fix8_8_div( int16_t a, int16_t b ) 
+int16_t fixed8_8_div( int16_t a, int16_t b ) 
 {
-    return (int16_t)(((int32_t)a << FRAC_BITS) / b);
+    return (int16_t)(((int32_t)a * FIX8_8_ONE ) / b);
 }
 
 
@@ -31,14 +36,14 @@ typedef struct {
 // transformed vertices F8.8
 // use Vec3 for transformed verticies, world
 typedef struct {
-  int16_t x;  // will be F8.8
-  int16_t y;
-  int16_t z;
+  fixed8_8_t x;  // will be F8.8
+  fixed8_8_t y;
+  fixed8_8_t z;
 } Vec3;
 // projected vertices F8.8
 typedef struct {
-  int16_t x;  // will be F8.8
-  int16_t y;
+  fixed8_8_t x;  // will be F8.8
+  fixed8_8_t y;
   //float h; //
 } Vec2;
 

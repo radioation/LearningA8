@@ -63,6 +63,50 @@ But I suspect this might be asking too much out of a 6502 at 1.79Mhz
   * Reduce to just 2x2 rotation on X/Z around Y
   * apply translation as a step afterwards.
 
+# Atari Mathbox
+* apparently, battlezone had a dedicated [mathbox](https://6502disassembly.com/va-battlezone/mathbox.html)
+* THey also restricted rotation around Y
+* Did a quick view transform at the start to eliminate some calculations altogther
 
+> Battlezone rearranges this a bit. It performs the View translation and
+> rotation first, so that it can detect when objects are completely off-screen
+> and exclude them from further consideration.
+
+Nothing special, just translation relative to camera followed by 2d rotation 
+using the camera viewing angle.
+
+a. did view transform on object center points
+  `rel_X = obj_world_X - viewer_X`
+  `rel_Z = obj_world_Z - viewer_Z`
+
+b. cull objects on near/far plane
+c. cull any object where abs(x) > abs(z) (fast 90-dgree FOV clip)
+   again on center points
+
+  `rotated_Z = vertex_X * sin(theta) + vertex_Z * cos(theta)`
+  `model_Z = rotated_Z + object_Z                           `
+                              
+  `rotated_X = vertex_X * cos(theta) - vertex_Z * sin(theta)`
+  `model_X = rotated_X + object_X`
+                             
+  `screen_X = model_X / model_Z`
+                            
+  `model_Y = vertex_Y + object_Y`
+  `screen_Y = model_Y / model_Z`
+d. they do a model transform and perspective transform.
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
 
 

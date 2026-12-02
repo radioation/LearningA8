@@ -12,6 +12,14 @@ int16_t fixed8_8_div( int16_t a, int16_t b )
     return (int16_t)(((int32_t)a * FIX8_8_ONE ) / b);
 }
 
+
+//Vec3 vec3_add( Vec3 a, Vec3 b ) {
+//  return (Vec3){a.x + b.x, a.y + b.y, a.z + b.z};
+//}
+//Vec3 vec3_subtract( Vec3 a,Vec3  b ) {
+//  return (Vec3){a.x - b.x, a.y - b.y, a.z - b.z};
+//}
+
 void fix8_8_rotate_y( uint8_t s_ind,  const Vec3 *a, Vec3 *b ) {
     fixed8_8_t x = a->x;
     fixed8_8_t z = a->z;

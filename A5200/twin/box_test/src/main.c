@@ -22,7 +22,7 @@ void fs_load_code()
 }
 
 // setup model
-static const Vec3 verticies[] = {
+const Vec3 vertices[] = {
   {1, 1, 1},
   {-1, 1, 1},
   {-1, -1, 1},
@@ -33,7 +33,7 @@ static const Vec3 verticies[] = {
   {1, -1, -1},
 };
 
-static const Edge edges [] = {
+const Edge edges [] = {
   // Front 
   {0, 1},
   {1, 2},
@@ -61,10 +61,11 @@ int main(void)
   const uint8_t center_px =  80;
 
 
-  Model cube = { verticies, edges, 8, 12};
+  Model cube = { vertices, edges, 8, 12};
 
   Instance cube0;
   Instance cube1;
+
 
   fs_load_code();
   init_dlist();
@@ -95,10 +96,21 @@ int main(void)
   cube1.position.z = INT_TO_FIX8_8( 7 );
   cube1.rotation_y_ind = 139; // 139*360/256 -> ~195
 
-  // model orientation. first rotate cube around Y in model space
-  fix8_8_rotate_y( cube0.rotation_y_ind, &cube0.position, &cube0.position );
+  //////////////////////////////////////////////
+  // model transform. 
+  // first rotate cube around Y in model space
+  //fix8_8_rotate_y( cube0.rotation_y_ind, &cube0.position, &cube0.position );
+  for( i=0 ;i < cube0.model->num_vertices; ++i ) {
+     fix8_8_rotate_y( cube0.rotation_y_ind, cube0.model->vertices[i], cube0.model->vertices[i]);
 
+
+  }
   // translate cube position.
+
+
+  //////////////////////////////////////////////
+  // View transform. 
+
 
 
 

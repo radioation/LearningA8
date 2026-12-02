@@ -24,7 +24,7 @@ typedef struct {
   int8_t x;  // actual integers for model.
   int8_t y;
   int8_t z;
-} Modt3;
+} ModVec3;
 
 
 // transformed vertices F8.8
@@ -49,9 +49,9 @@ typedef struct {
 
 
 typedef struct {
-  Vec3 *vertices;
-  Edge *edges;
-  int num_verticies;
+  const Vec3 *vertices;
+  const Edge *edges;
+  int num_vertices;
   int num_triangles;
 } Model;
 
@@ -66,8 +66,10 @@ void mat4x4_make_identity( uint16_t *mat );
 void mat4x4_make_transpose( uint16_t *in, uint16_t* transpose  );
 */
 
+Vec3 vec3_add( Vec3 a, Vec3 b );
+Vec3 vec3_subtract( Vec3 a,Vec3  b );
 void fix8_8_rotate_y( uint8_t s_ind,  const Vec3 *a, Vec3 *b );
-
+// float vec3_dot( Vec3 a, Vec3 b );
 
 
 //typedef struct{

@@ -13,6 +13,7 @@ typedef int16_t fixed8_8_t;
 
 #define FIX8_8_TO_INT( val )    ((fixed8_8_t) ((val) * (1 >> FIX8_8_FRAC_BITS)))
 
+#define MAX_VERTICES 20
 
 int16_t fixed8_8_mul( int16_t a, int16_t b ) ;
 int16_t fixed8_8_div( int16_t a, int16_t b );
@@ -54,6 +55,12 @@ typedef struct {
   int num_vertices;
   int num_triangles;
 } Model;
+
+
+typedef struct {
+  Vec3 position;
+  uint8_t rotation_y_ind;
+} Camera;
 
 /* 
 probably don't ever bother with full matrices.  too expensive

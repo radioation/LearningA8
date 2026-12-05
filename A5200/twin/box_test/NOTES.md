@@ -79,6 +79,14 @@ a. did view transform on object center points
   `rel_X = obj_world_X - viewer_X`
   `rel_Z = obj_world_Z - viewer_Z`
 
+`view_X = rel_X * cos(theta) - rel_Z * sin(theta)`
+  `view_Z = rel_X * sin(theta) + rel_Z * cos(theta)`
+
+*IMP* w/ different fixed formats (8.8 and 1.7) we're essentially
+ gettin  2^8 & 2^7 = 2^15 and will need to shift down 7 to get
+ back to 8.8
+
+
 b. cull objects on near/far plane
 c. cull any object where abs(x) > abs(z) (fast 90-dgree FOV clip)
    again on center points

@@ -5,7 +5,7 @@ LD      := cl65
 
 # ---- project ----
 TARGET 		:= atari5200
-PROGRAM     := linetest
+PROGRAM     := boxtest
 BUILD_DIR   := build
 OUT         := $(BUILD_DIR)/$(PROGRAM).a52
 

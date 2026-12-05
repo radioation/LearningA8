@@ -11,7 +11,8 @@ typedef int16_t fixed8_8_t;
 #define INT_TO_FIX8_8( val )    ((fixed8_8_t) ((val) * 256L ))
 #define FRAK_TO_FIX8_8( val, div  )    ((fixed8_8_t)(int32_t)((val) * 256L )/ (div) )
 
-#define FIX8_8_TO_INT( val )    ((fixed8_8_t) ((val) * (1 >> FIX8_8_FRAC_BITS)))
+
+#define FIX8_8_TO_INT( val )    ((int8_t) ((fixed8_8_t) (val) >> FIX8_8_FRAC_BITS))
 
 #define MAX_VERTICES 20
 

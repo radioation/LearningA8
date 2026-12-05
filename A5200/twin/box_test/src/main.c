@@ -1,3 +1,4 @@
+#include <conio.h>
 #include <atari5200.h>
 #include <string.h>
 #include <stdint.h>
@@ -25,14 +26,15 @@ void fs_load_code()
 
 // setup model (using 8.8 for now)
 const Vec3 vertices[] = {
-  {1, 1, 1},
-  {-1, 1, 1},
-  {-1, -1, 1},
-  {1, -1, 1},
-  {1, 1, -1},
-  {-1, 1, -1},
-  {-1, -1, -1},
-  {1, -1, -1},
+  {INT_TO_FIX8_8( 1), INT_TO_FIX8_8( 1), INT_TO_FIX8_8( 1)},
+  {INT_TO_FIX8_8(-1), INT_TO_FIX8_8( 1), INT_TO_FIX8_8( 1)},
+  {INT_TO_FIX8_8(-1), INT_TO_FIX8_8(-1), INT_TO_FIX8_8( 1)},
+  {INT_TO_FIX8_8( 1), INT_TO_FIX8_8(-1), INT_TO_FIX8_8( 1)},
+  {INT_TO_FIX8_8( 1), INT_TO_FIX8_8( 1), INT_TO_FIX8_8(-1)},
+  {INT_TO_FIX8_8(-1), INT_TO_FIX8_8( 1), INT_TO_FIX8_8(-1)},
+  {INT_TO_FIX8_8(-1), INT_TO_FIX8_8(-1), INT_TO_FIX8_8(-1)},
+  {INT_TO_FIX8_8( 1), INT_TO_FIX8_8(-1), INT_TO_FIX8_8(-1)},
+
 };
 
 const Edge edges [] = {
@@ -57,6 +59,7 @@ const Edge edges [] = {
 
 int main(void)
 {
+
   uint8_t i, j;
   fixed8_8_t rel_x, rel_z;
   fixed8_8_t view_x, view_z; // view as in view-space not screen projection
@@ -80,21 +83,22 @@ int main(void)
   //Instance cube1; don't bother for this test.
 
 
-  fs_load_code();
-  init_dlist();
-  fs1_fb_hi = 0x20;  // using buffer0 
-  fs1_clear_0();
+//  fs_load_code();
+//  init_dlist();
+//  fs1_fb_hi = 0x20;  // using buffer0 
+//  fs1_clear_0();
 
-  OS.color0 = 0x14; 
-  OS.color1 = 0x0F; 
-  OS.color2 = 0x48;
-  OS.color3 = 0x28;
-  OS.color4 = 0x00;
+//  OS.color0 = 0x14; 
+//  OS.color1 = 0x0F; 
+//  OS.color2 = 0x48;
+//  OS.color3 = 0x28;
+//  OS.color4 = 0x00;
+//
+//
+//  fs1_setcol( 1 );
 
+clrscr();
 
-  fs1_setcol( 1 );
-  //fs1_line( 10, 10, 149, 10 );
-  //fs1_x1 = 10; fs1_y1 = 10, fs1_x2 = 150, fs1_y2 = 10; fs1_plotl();
 
   // No wasteful  scaling at runtime. Make model space coords map to world space?
   cube0.model = &cube;
@@ -137,6 +141,16 @@ int main(void)
   theta = cube0.rotation_y_ind;
   for( i=0 ;i < cube0.model->num_vertices; ++i ) {
      //fix8_8_rotate_y( cube0.rotation_y_ind, cube0.model->vertices[i], cube0.model->vertices[i]);
+cprintf("x:%d y:%d z:%d\r\n",
+/*
+        (cube0.model->vertices[i].x),
+        (cube0.model->vertices[i].y),
+        (cube0.model->vertices[i].z));
+*/
+        FIX8_8_TO_INT(cube0.model->vertices[i].x),
+        FIX8_8_TO_INT(cube0.model->vertices[i].y),
+        FIX8_8_TO_INT(cube0.model->vertices[i].z));
+
     rotated_z = ((int32_t)cube0.model->vertices[i].x * sin_tab[theta] + (int32_t)cube0.model->vertices[i].z * sin_tab[theta+64] )>>7; // rotate
     transformed_z = rotated_z + view_z; // translate
     rotated_x = ((int32_t)cube0.model->vertices[i].x * sin_tab[theta+64] - (int32_t)cube0.model->vertices[i].z * sin_tab[theta] )>>7; // rotate
